@@ -56,6 +56,17 @@
   }
 }
 
+.links {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+
+  a {
+    text-decoration: none;
+  }
+}
+
 .section {
   margin-top: 20px;
 }
@@ -178,16 +189,16 @@
 }
 
 .skillItem {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 0;
-  border-top: 1px dashed var(--line);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 8px;
+  border-bottom: 1px dashed var(--line);
 }
 
-.skillItem:first-child {
-  border-top: 0;
+.skillItem:last-child {
+  border-bottom: 0;
 }
 
 .skillName {
@@ -198,6 +209,56 @@
   color: var(--muted);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  justify-self: end;
+}
+
+.education {
+  margin-top: 8px;
+}
+
+.eduList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.eduItem {
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.eduItem:first-child {
+  border-top: 0;
+}
+
+.eduHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.degree {
+  font-weight: 600;
+}
+
+.school {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.eduDates {
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.eduLocation {
+  color: var(--muted);
+  margin-top: 2px;
 }
 
 @media print {
@@ -206,5 +267,28 @@
   }
   .project {
     break-inside: avoid;
+  }
+  .eduItem {
+    break-inside: avoid;
+  }
+
+  /* Show URLs next to link labels and remove pill styling when printing */
+  .links {
+    display: block; /* stack container vertically */
+    gap: 0; /* gap not needed for block children */
+  }
+  .links a {
+    display: block; /* each link on its own line */
+    margin: 0 0 2px 0;
+    background: none !important;
+    border: 0 !important;
+    color: inherit !important;
+    padding: 0 !important;
+    text-decoration: underline;
+  }
+  .links a::after {
+    content: " (" attr(href) ")";
+    color: var(--muted);
+    font-weight: normal;
   }
 }

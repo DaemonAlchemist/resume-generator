@@ -7,7 +7,12 @@ export const sampleResume:IResume = {
 		email: "jane.doe@example.com",
 		phone: "+1 (555) 123-4567",
 		location: "Seattle, WA, USA",
-		summary: "Senior engineer with 8+ years building scalable, cloud-native web applications. Focused on performance, DX, and mentoring."
+		summary: "Senior engineer with 8+ years building scalable, cloud-native web applications. Focused on performance, DX, and mentoring.",
+        links: [
+          { label: "LinkedIn", url: "https://www.linkedin.com/in/jane-doe" },
+          { label: "GitHub", url: "https://github.com/janedoe" },
+          { label: "Portfolio", url: "https://jane.dev" }
+        ],
 	},
 	jobs: [
 		{
@@ -63,6 +68,16 @@ export const sampleResume:IResume = {
 		{ name: "Node.js", level: "Intermediate", years: 5 },
 		{ name: "AWS", level: "Intermediate", years: 4 },
 		{ name: "PostgreSQL", level: "Intermediate", years: 4 }
+	],
+    education: [
+		{
+			institution: "University of Washington",
+			degree: "B.S.",
+			fieldOfStudy: "Computer Science",
+			startDate: "2011-09",
+			endDate: "2015-06",
+			location: "Seattle, WA"
+		}
 	]
 };
 

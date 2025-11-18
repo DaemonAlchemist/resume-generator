@@ -2,6 +2,7 @@ export declare interface IResume {
 	bio: IBio;
     jobs: IJob[];
 	skills: ISkill[];
+    education: IEducation[];
 }
 
 export declare interface IBio {
@@ -11,6 +12,12 @@ export declare interface IBio {
     phone: string;
     location: string;
     summary: string;
+    links: ILink[];
+}
+
+export declare interface ILink {
+    label: string;
+    url: string;
 }
 
 export declare interface ISkill {
@@ -35,6 +42,15 @@ export declare interface IProject {
 	description: string;
 	responsibilites: string;
 	skills: string;
+}
+
+export declare interface IEducation {
+    institution: string;
+    degree: string;
+    fieldOfStudy: string;
+    startDate: string;
+    endDate: string;
+    location: string;
 }
 
 export declare type ResumeTemplateProps = {

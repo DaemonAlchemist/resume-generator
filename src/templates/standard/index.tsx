@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import type { ResumeTemplate } from "../resume";
 import styles from "./standard.module.scss";
 
@@ -11,9 +12,10 @@ const formatDate = (value: string) => {
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 
 export const StandardTemplate: ResumeTemplate = ({ resume }) => {
-  const { bio, jobs, skills } = resume;
+  const { bio, jobs, skills, education } = resume;
 
-  return (
+  return <>
+    <title>{`${bio.name} - Resume`}</title>
     <div className={styles.standardTemplate}>
       <header className={styles.header}>
         <h1 className={styles.name}>{bio.name}</h1>
@@ -23,6 +25,21 @@ export const StandardTemplate: ResumeTemplate = ({ resume }) => {
           <a href={telHref(bio.phone)}>{bio.phone}</a>
           <span>{bio.location}</span>
         </div>
+        {bio.links?.length ? (
+          <div className={styles.links}>
+            {bio.links.map((l) => (
+              <a
+                key={l.url}
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.badge}
+              >
+                {l.label}
+              </a>
+            ))}
+          </div>
+        ) : null}
       </header>
 
       <section className={`${styles.section} ${styles.summary}`}>
@@ -79,11 +96,36 @@ export const StandardTemplate: ResumeTemplate = ({ resume }) => {
         ))}
       </section>
 
+      {education?.length ? (
+        <section className={`${styles.section} ${styles.education}`}>
+          <h2 className={styles.sectionTitle}>Education</h2>
+          <ul className={styles.eduList}>
+            {education.map((e) => (
+              <li
+                key={`${e.institution}-${e.degree}-${e.startDate}`}
+                className={styles.eduItem}
+              >
+                <div className={styles.eduHeader}>
+                  <div className={styles.degree}>
+                    {e.degree} in {e.fieldOfStudy}
+                    <span className={styles.school}> • {e.institution}</span>
+                  </div>
+                  <div className={styles.eduDates}>
+                    {formatDate(e.startDate)} — {formatDate(e.endDate)}
+                  </div>
+                </div>
+                <div className={styles.eduLocation}>{e.location}</div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <section className={`${styles.section} ${styles.skills}`}>
         <h2 className={styles.sectionTitle}>Skills</h2>
         <ul className={styles.skillList}>
           {skills.map((s) => (
-            <li key={s.name} className={styles.skillItem}>
+            <li key={s.name} className={clsx([styles.skillItem, styles.badge])}>
               <span className={styles.skillName}>{s.name}</span>
               <span className={styles.skillMeta}>
                 {s.level} • {s.years} yrs
@@ -93,5 +135,5 @@ export const StandardTemplate: ResumeTemplate = ({ resume }) => {
         </ul>
       </section>
     </div>
-  );
+  </>;
 };
