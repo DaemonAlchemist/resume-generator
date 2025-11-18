@@ -24,18 +24,12 @@ export const App = () => {
       setResume(null);
       setError(e.message);
     }
-  }, []);
+  }, [data]);
 
   const onDataChange = (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setData(event.target.value);
-    try {
-      setResume(validateResume(data || '{}'));
-      setError(null);
-    } catch (e:any) {
-      setResume(null);
-      setError(e.message);
-    }
-  }
+    const value = event.currentTarget.value;
+    setData(value);
+  };
 
   const SelectedTemplate = templateMap[template as keyof typeof templateMap];
 
