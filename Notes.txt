@@ -1,0 +1,30 @@
+Interface
+=========
+interface IResume {
+	jobs: IJob[];
+	skills: ISkill[];
+}
+
+interface ISkill {
+	name: string;
+	level: "Beginner" | "Intermediate" | "Expert";
+	years: number;
+}
+
+interface IJob {
+	title: string;
+	duties: string;
+	company: string;
+	location: string;
+	startDate: string;
+	endDate: string;
+	stillEmployed: boolean;
+	projects: IProject[];
+}
+
+interface IProject {
+	name: string;
+	description: string;
+	responsibilites: string;
+	skills: string;
+}

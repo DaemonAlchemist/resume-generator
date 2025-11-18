@@ -1,0 +1,210 @@
+.standardTemplate {
+  --bg: #ffffff;
+  --fg: #0f172a;
+  --muted: #475569;
+  --line: #e2e8f0;
+  --surface: #f8fafc;
+  --accent: #2563eb;
+
+  color: var(--fg);
+  background: var(--bg);
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 28px;
+  line-height: 1.5;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.header {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.name {
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+  margin: 0;
+}
+
+.title {
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.contact {
+  margin-top: 8px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--muted);
+  }
+  a:hover {
+    color: var(--fg);
+    border-bottom-color: var(--fg);
+  }
+}
+
+.section {
+  margin-top: 20px;
+}
+
+.sectionTitle {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 0 0 10px 0;
+}
+
+.summary {
+  color: var(--fg);
+}
+
+.experience {
+  display: grid;
+  gap: 16px;
+}
+
+.job {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.job:first-child {
+  border-top: 0;
+}
+
+.jobHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.role {
+  display: grid;
+  gap: 2px;
+}
+
+.jobTitle {
+  font-weight: 700;
+}
+
+.company {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.dates {
+  white-space: nowrap;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.duties {
+  margin: 8px 0 0 0;
+}
+
+.projects {
+  margin-top: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.project {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.projectName {
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+
+.projectDesc {
+  margin: 0;
+  color: var(--fg);
+}
+
+.projectResp {
+  margin: 6px 0 0 0;
+  color: var(--muted);
+}
+
+.projectSkills {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #e0e7ff;
+}
+
+.skills {
+  margin-top: 8px;
+}
+
+.skillList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.skillItem {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px dashed var(--line);
+}
+
+.skillItem:first-child {
+  border-top: 0;
+}
+
+.skillName {
+  font-weight: 600;
+}
+
+.skillMeta {
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  .standardTemplate {
+    padding: 0;
+  }
+  .project {
+    break-inside: avoid;
+  }
+}
